@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Target Tap Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Browser Reflex Game</p>
+        <h1>Target Tap Challenge</h1>
+        <p class="subtitle">
+          Test your reaction speed, aim for the center, and chase a higher score before the clock
+          runs out.
+        </p>
+      </div>
+
+      <div class="hero-chips" aria-label="Game highlights">
+        <div class="chip">Precision scoring</div>
+        <div class="chip">Adaptive music</div>
+        <div class="chip">Unlimited high-score chase</div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel instructions-panel">
+        <h2>How To Play</h2>
+        <p class="panel-copy">
+          The target appears in different spots during a 30-second round. Click fast, click clean,
+          and aim for the middle ring to earn the most points.
+        </p>
+
+        <ol class="instructions">
+          <li>Choose a difficulty before the round begins.</li>
+          <li>Press <strong>Start Game</strong> to begin the timer and music.</li>
+          <li>Click the target as close to the center as possible for more points.</li>
+          <li>Use <strong>Pause</strong> to freeze the round, or <strong>Reset</strong> to start over.</li>
+          <li>Beat the score goal before time reaches zero.</li>
+        </ol>
+
+        <div class="scoring-guide">
+          <h3>Scoring Guide</h3>
+          <div class="score-band">
+            <span class="band-label">Bullseye</span>
+            <span class="band-value">90-100 pts</span>
+          </div>
+          <div class="score-band">
+            <span class="band-label">Clean Hit</span>
+            <span class="band-value">70-89 pts</span>
+          </div>
+          <div class="score-band">
+            <span class="band-label">Edge Hit</span>
+            <span class="band-value">20-69 pts</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" aria-label="Select difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <p id="difficultyHint" class="helper-text">Medium mode: hit 900 points in 30 seconds.</p>
+        </div>
+
+        <label class="toggle">
+          <input id="musicToggle" type="checkbox" checked>
+          <span>Adaptive music</span>
+        </label>
+
+        <div class="buttons">
+          <button id="startBtn" type="button">Start Game</button>
+          <button id="pauseBtn" type="button" disabled>Pause</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+
+        <div class="status-card">
+          <h3>Round Status</h3>
+          <p id="statusMessage">Pick a difficulty and start when you're ready.</p>
+        </div>
+      </aside>
+
+      <section class="panel game-panel">
+        <div class="timer-card">
+          <div class="timer-header">
+            <div>
+              <span class="label">Round Timer</span>
+              <strong id="timeValue">30s</strong>
+            </div>
+            <span id="urgencyLabel" class="urgency-label">Steady pace</span>
+          </div>
+          <div class="timer-track" aria-hidden="true">
+            <div id="timerFill" class="timer-fill"></div>
+          </div>
+        </div>
+
+        <div class="scoreboard">
+          <div class="stat">
+            <span class="label">Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Goal</span>
+            <strong id="goalValue">900</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Best</span>
+            <strong id="bestValue">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Avg Reaction</span>
+            <strong id="reactionValue">0 ms</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Last Hit</span>
+            <strong id="lastHitValue">0 pts</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Hits</span>
+            <strong id="hitsValue">0</strong>
+          </div>
+        </div>
+
+        <div id="gameArea" class="game-area" aria-label="Game area">
+          <button id="target" class="target hidden" type="button" aria-label="Target">
+            <span class="target-core" aria-hidden="true"></span>
+          </button>
+          <div class="game-overlay">
+            <p>Follow the moving target and aim for the center ring to maximize your score.</p>
+          </div>
+        </div>
+
+        <section class="summary-card" aria-live="polite">
+          <h2 id="summaryTitle">Round Recap</h2>
+          <p id="summaryMessage">
+            Start a round to generate your score summary.
+          </p>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
